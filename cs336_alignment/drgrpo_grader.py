@@ -1011,6 +1011,7 @@ def r1_zero_reward_fn(response, ground_truth, fast=True):
         model_answer = response.split("<answer>")[-1].replace("</answer>", "")
         if "\\boxed" in model_answer:
             model_answer = extract_answer(model_answer)
+            # print("model_answer", model_answer)
             if model_answer is None:
                 return {
                     "format_reward": 1.0,

@@ -1,6 +1,11 @@
 *.bin
 models/
 data/
+trained_model/
+result/
+checkpoints/
+logs/
+output/
 
 nav
 tags
