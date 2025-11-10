@@ -11,7 +11,7 @@ model_id = "Qwen/Qwen2.5-Math-1.5B"
 tokenizer = AutoTokenizer.from_pretrained(model_id)
 device = torch.device("cuda")
 model = AutoModelForCausalLM.from_pretrained(model_id,
-    dtype=torch.bfloat16,
+    torch_dtype=torch.bfloat16,
     ).to(device)
 # llm = LLM(model_id,dtype=torch.bfloat16, gpu_memory_utilization=0.2)
 dataset = load_dataset("EleutherAI/hendrycks_math",'algebra')

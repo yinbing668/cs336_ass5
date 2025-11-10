@@ -18,10 +18,9 @@ def init_vllm(model_id: str, device: str, seed: int, gpu_memory_utilization: flo
 # Patch vLLM to make sure we can
 # (1) place the vLLM model on the desired device (world_size_patch) and
 # (2) avoid a test that is not designed for our setting (profiling_patch).
-    world_size_patch = patch("torch.distributed.get_world_size", return_value=1)
+    world_size_patch = patch("torch.distributed.get_world_size", return_value=0)
     profiling_patch = patch(
-        "vllm.worker.worker.Worker._assert_memory_footprint_increased_during_profiling",
-        return_value=None
+        "vllm.worker.worker.Worker._assert_memory_footprint_increased_during_profiling", return_value=None
     )
     with world_size_patch, profiling_patch:
         return LLM(
